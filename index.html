@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prabhu Narayan Gupta · MCA Student</title>
+<meta name="description" content="Portfolio of Prabhu Narayan Gupta, MCA student at Aligarh Muslim University learning software and web development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="glow"></div>
+<div id="progress"></div>
+
+<header class="nav">
+  <a href="#top" class="logo">PNG</a>
+  <nav>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+  </nav>
+  <button id="theme" aria-label="Toggle light and dark theme">☾</button>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-text">
+    <p class="hello">Hi, I'm</p>
+    <h1 id="name" aria-label="Prabhu Narayan Gupta">Prabhu<br>Narayan<br>Gupta</h1>
+    <p class="role">I'm <span id="typed"></span><span class="caret"></span></p>
+    <p class="lead">MCA student at Aligarh Muslim University, learning software and web development by building projects and trying new things.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="assets/Prabhu-Narayan-Gupta-Resume.pdf" download>Download résumé</a>
+    </div>
+  </div>
+  <!-- Photo shape: change shape-blob to shape-circle, shape-hex or shape-squircle -->
+  <div class="hero-photo tilt shape-blob">
+    <div class="ring"></div>
+    <img src="assets/photo.jpg" alt="Portrait of Prabhu Narayan Gupta in a black suit" width="420" height="420">
+    <span class="chip c1">&lt;React /&gt;</span>
+    <span class="chip c2">JavaScript</span>
+    <span class="chip c3">CSS3</span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+<span>HTML</span><span>CSS</span><span>JavaScript</span><span>React.js</span><span>Vite</span><span>Bootstrap</span><span>C++</span><span>Java</span><span>MySQL</span><span>Git</span><span>GitHub</span><span>npm</span>
+<span>HTML</span><span>CSS</span><span>JavaScript</span><span>React.js</span><span>Vite</span><span>Bootstrap</span><span>C++</span><span>Java</span><span>MySQL</span><span>Git</span><span>GitHub</span><span>npm</span>
+</div></div>
+
+<section id="about" class="sec">
+  <h2>About me</h2>
+  <div class="about-grid">
+    <p>I'm pursuing my Master of Computer Applications at Aligarh Muslim University after completing my B.Sc. in Computer Applications there. I'm still learning, and I practise by building small projects and sharing them on GitHub.</p>
+    <div class="stats">
+      <div><b data-n="5">0</b><span>projects</span></div>
+      <div><b data-n="6">0</b><span>languages used</span></div>
+      <div><b data-n="2028">0</b><span>MCA completes</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="sec">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="card"><h3>Languages</h3><p><i>C</i><i>C++</i><i>Java</i><i>JavaScript</i></p></div>
+    <div class="card"><h3>Web</h3><p><i>HTML</i><i>CSS</i><i>React.js</i><i>Vite</i><i>Bootstrap</i></p></div>
+    <div class="card"><h3>Databases</h3><p><i>MySQL</i><i>Oracle</i></p></div>
+    <div class="card"><h3>Tools</h3><p><i>Git</i><i>GitHub</i><i>npm</i></p></div>
+  </div>
+  <p class="cert">Certified in Front-End Development (Meta on Coursera)</p>
+</section>
+
+<section id="projects" class="sec">
+  <h2>Projects</h2>
+  <div class="projects">
+    <article class="proj tilt">
+      <div class="thumb t4">P</div>
+      <h3>Placement preparation portal</h3>
+      <p>A portal I'm currently working on to help students prepare for placements.</p>
+      <p class="tags"><i>In progress</i><i>Web</i><i>Deployed</i></p>
+      <div class="links"><a href="https://placeport.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a href="https://github.com/Prabhu0786" target="_blank" rel="noopener">GitHub</a></div>
+    </article>
+    <article class="proj tilt">
+      <div class="thumb t5">R</div>
+      <h3>RescuNet: SRS</h3>
+      <p>The Software Requirements Specification (SRS) document I worked on for the RescuNet project.</p>
+      <p class="tags"><i>SRS</i><i>Documentation</i><i>Analysis</i></p>
+    </article>
+    <article class="proj tilt">
+      <div class="thumb t1">M</div>
+      <h3>Myntra clone</h3>
+      <p>A fashion e-commerce front end with product listings, pricing, images, navigation and interactive JavaScript.</p>
+      <p class="tags"><i>HTML</i><i>CSS</i><i>JavaScript</i></p>
+      <a href="https://github.com/Prabhu0786" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+    <article class="proj tilt">
+      <div class="thumb t2">✓</div>
+      <h3>To-do application</h3>
+      <p>A task manager built with React components, the Vite and npm workflow, and Bootstrap styling.</p>
+      <p class="tags"><i>React</i><i>Vite</i><i>Bootstrap</i></p>
+      <a href="https://github.com/Prabhu0786" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+    <article class="proj tilt">
+      <div class="thumb t3">A</div>
+      <h3>Attendance management system</h3>
+      <p>Planning and analysis for a university system covering attendance, class schedules, notifications and user and admin roles.</p>
+      <p class="tags"><i>Planning</i><i>Web</i><i>Database</i></p>
+      <a href="https://github.com/Prabhu0786" target="_blank" rel="noopener">View on GitHub</a>
+    </article>
+  </div>
+</section>
+
+<section id="journey" class="sec">
+  <h2>Journey</h2>
+  <ol class="timeline">
+    <li><time>2026 – 2028</time><h3>Master of Computer Applications</h3><p>Aligarh Muslim University</p></li>
+    <li><time>2023 – 2026</time><h3>B.Sc. in Computer Application</h3><p>Aligarh Muslim University</p></li>
+    <li><time>2021 – 2023</time><h3>Class XII</h3><p>SH Senior Secondary School, AMU</p></li>
+    <li><time>2019 – 2021</time><h3>Class X</h3><p>SH Senior Secondary School, AMU</p></li>
+  </ol>
+  <div class="skills extra">
+    <div class="card"><h3>Technical Incharge</h3><p class="plain">Zuberi Welfare Society (NGO)</p></div>
+    <div class="card"><h3>NCC C Certificate</h3><p class="plain">Army Wing</p></div>
+  </div>
+</section>
+
+<section id="contact" class="sec contact">
+  <h2>Let's work together</h2>
+  <p>Looking for software and web development opportunities. Send me a message.</p>
+  <a class="big-mail" href="mailto:prabhunarayangupta2020@gmail.com">prabhunarayangupta2020@gmail.com</a>
+  <div class="cta center">
+    <a class="btn primary" href="https://www.linkedin.com/in/prabhu-narayan-gupta-50527a222" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/Prabhu0786" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="tel:+918881079394">+91 88810 79394</a>
+  </div>
+</section>
+</main>
+<footer>© <span id="yr"></span> Prabhu Narayan Gupta</footer>
+<script src="script.js"></script>
+</body>
+</html>
