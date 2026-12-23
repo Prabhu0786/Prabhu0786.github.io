@@ -131,8 +131,45 @@ footer{text-align:center;padding:30px;color:var(--mute);font-size:.9rem}
  .nav nav{gap:0}
  .c1{left:-10%}.c2{right:-8%}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 span,.reveal,.stagger>*{opacity:1;transform:none}}
 
+
+.docbtn{font:700 1rem 'DM Sans',sans-serif;color:var(--v);background:none;border:0;padding:0;cursor:pointer;margin-top:auto}
+.docbtn:hover{text-decoration:underline}
+body:has(dialog[open]){overflow:hidden}
+dialog.doc{width:min(860px,94vw);max-height:90vh;padding:0;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);box-shadow:0 30px 90px #000a;overflow:hidden;margin:auto}
+dialog.doc[open]{display:flex;flex-direction:column;animation:dlg .35s cubic-bezier(.2,.9,.3,1.2)}
+dialog.doc::backdrop{background:#05061acc;backdrop-filter:blur(6px)}
+@keyframes dlg{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.doc-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:24px 28px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#6c4cff22,#ff6b5a14)}
+.doc-head h2{font-size:2.2rem;margin:0}.doc-head h2::after{display:none}
+.doc-kicker{color:var(--c);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+.doc-sub{color:var(--mute);margin-top:4px}
+.doc-x{border:0;background:var(--v);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;flex:none}
+.doc-body{overflow-y:auto;padding:22px 28px 30px;font-size:.98rem}
+.doc-body h3{font-size:1.25rem;margin:28px 0 10px;color:var(--v)}
+.doc-body p{color:var(--mute);margin-bottom:10px}
+.doc-body p.small{font-size:.9rem}
+.doc-body b{color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.note{background:#ff6b5a1f;border-left:4px solid var(--c);padding:12px 16px;border-radius:12px;color:var(--ink)!important}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:14px 0}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.nums b{display:block;font:800 2rem 'Bricolage Grotesque';color:var(--v)}
+.nums span{font-size:.85rem;color:var(--mute)}
+.clean{padding-left:20px;color:var(--mute)}.clean li{margin-bottom:7px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:8px}
+.grid2 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.grid2 b{display:block}.grid2 span{color:var(--mute);font-size:.92rem}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 12px}
+.flow u{text-decoration:none;color:var(--c);font-weight:700}
+.layers{display:grid;gap:8px;margin-bottom:12px}
+.layers div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--v);border-radius:12px;padding:10px 14px;color:var(--mute);font-size:.92rem}
+.layers b{display:block;color:var(--ink)}
+.tags2{display:flex;flex-wrap:wrap;gap:8px}
+.doc-foot{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media(max-width:600px){.doc-head,.doc-body{padding-left:18px;padding-right:18px}.doc-head h2{font-size:1.7rem}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 span,.reveal,.stagger>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -212,8 +249,9 @@ footer{text-align:center;padding:30px;color:var(--mute);font-size:.9rem}
     <article class="proj tilt">
       <div class="thumb t5">R</div>
       <h3>RescuNet: SRS</h3>
-      <p>The Software Requirements Specification (SRS) document I worked on for the RescuNet project.</p>
-      <p class="tags"><i>SRS</i><i>Documentation</i><i>Analysis</i></p>
+      <p>A Software Requirements Specification for a proposed smart emergency ambulance dispatch and real-time hospital trauma-bed allocation system. Written for MCA Object Analysis and Design.</p>
+      <p class="tags"><i>SRS</i><i>UML</i><i>Analysis</i><i>Documentation</i></p>
+      <div class="links"><button class="docbtn" data-doc="rescunet">Read documentation</button><a href="RescuNet-SRS.pdf" target="_blank" rel="noopener">Full PDF ↗</a></div>
     </article>
     <article class="proj tilt">
       <div class="thumb t1">M</div>
@@ -264,6 +302,126 @@ footer{text-align:center;padding:30px;color:var(--mute);font-size:.9rem}
   </div>
 </section>
 </main>
+
+<dialog id="rescunet" class="doc" aria-labelledby="rn-title">
+  <div class="doc-head">
+    <div>
+      <p class="doc-kicker">Project documentation</p>
+      <h2 id="rn-title">RescuNet</h2>
+      <p class="doc-sub">Smart Emergency Ambulance Dispatch and Real-Time Hospital Trauma-Bed Allocation System</p>
+    </div>
+    <button class="doc-x" data-close aria-label="Close documentation">✕</button>
+  </div>
+  <div class="doc-body">
+    <div class="meta"><i>Software Requirements Specification</i><i>Version 2.0 · November 2026</i><i>MCA-104 · Object Analysis and Design</i><i>Aligarh Muslim University</i></div>
+    <p class="note"><b>Please note:</b> this is a proposed system specification written as an academic project. It is not a deployed or clinically validated service, and every performance figure is a design target that would need pilot measurement.</p>
+
+    <h3>1. What it is</h3>
+    <p>RescuNet is a proposed coordination platform that links emergency callers, dispatchers, ambulance crews and receiving hospitals. It supports incident registration, location-assisted dispatch, clinically appropriate destination selection, time-limited bed reservations, pre-arrival vital-sign sharing and a documented handover. Human operators keep authority over clinical decisions, escalation and every override.</p>
+    <div class="nums"><div><b>26</b><span>functional requirements</span></div><div><b>14</b><span>quality requirements</span></div><div><b>9</b><span>use cases</span></div><div><b>36</b><span>planned test cases</span></div></div>
+
+    <h3>2. The problem</h3>
+    <p>Incident details, ambulance availability and hospital readiness are often passed along through separate phone calls and manual records. A nearby hospital is not always the right one, because capability, current capacity, specialist availability and travel time all matter together. RescuNet aims to improve information continuity between these parties. It does not claim that software alone can remove delays, clinical risk or hospital diversion.</p>
+
+    <h3>3. Objectives and design targets</h3>
+    <ul class="clean">
+      <li><b>Dispatch efficiency:</b> target a 30% reduction in time from verified SOS to ambulance assignment, measured against a local baseline.</li>
+      <li><b>Response time:</b> urban call-to-scene arrival under 10 minutes is an aspirational pilot target, not a guarantee.</li>
+      <li><b>Destination coordination:</b> get explicit hospital acceptance before routing whenever feasible.</li>
+      <li><b>Bed reservation:</b> return a decision within 15 seconds at the 95th percentile when hospital integration is available.</li>
+      <li><b>Telemetry:</b> vital signs delivered with timestamps, source details and a visible connection status.</li>
+      <li><b>Auditability:</b> record the incident lifecycle, overrides, reservation changes and every access to patient information.</li>
+    </ul>
+
+    <h3>4. Who uses it</h3>
+    <div class="grid2">
+      <div><b>Citizen</b><span>raises an SOS and tracks the ambulance</span></div>
+      <div><b>Dispatcher</b><span>verifies, prioritises and assigns</span></div>
+      <div><b>Paramedic / crew</b><span>accepts tasks, records the ePCR, hands over</span></div>
+      <div><b>ER doctor / triage desk</b><span>accepts or declines a destination request</span></div>
+      <div><b>Hospital administrator</b><span>maintains capacity information</span></div>
+      <div><b>System admin / auditor</b><span>manages access and reviews audits</span></div>
+    </div>
+
+    <h3>5. Requirements at a glance</h3>
+    <div class="grid2">
+      <div><b>Incident management (FR-01 to 05)</b><span>SOS capture, location confidence, duplicate detection, verification, validated lifecycle</span></div>
+      <div><b>Dispatch (FR-06 to 09)</b><span>ranked ambulance matching with rationale, assignment timeouts, fleet status, advisory navigation</span></div>
+      <div><b>Hospital coordination (FR-10 to 14)</b><span>destination suitability, bed reservation, capacity sync, triage alerts</span></div>
+      <div><b>Clinical information (FR-15 to 18)</b><span>vitals sharing, offline ePCR, digital handover, clinical safety rules</span></div>
+      <div><b>Citizen services (FR-19, 20, 26)</b><span>private tracking, notifications, privacy notice and consent record</span></div>
+      <div><b>Governance (FR-21 to 25)</b><span>hash-chained audit log, access control, reporting, fallback and escalation, administration</span></div>
+    </div>
+    <p class="small">Every functional requirement has a MoSCoW priority and a testable acceptance criterion.</p>
+
+    <h3>6. Key design rules</h3>
+    <ul class="clean">
+      <li>A bed is reserved <b>only</b> after authoritative hospital confirmation, and never inferred from a cache. If the hospital API fails, nothing is falsely confirmed and the incident is escalated to a human.</li>
+      <li>Two simultaneous requests for the last bed produce at most one confirmed reservation. Retried requests use the same request ID, so they cannot create a second hold.</li>
+      <li>The default bed hold is 45 minutes, a configurable policy that needs hospital approval to extend.</li>
+      <li>Locations older than 60 seconds or less accurate than 100 m are flagged as low-confidence.</li>
+      <li>Reports within 200 m and 15 minutes of an open incident trigger a duplicate warning.</li>
+      <li>Capacity data older than 30 minutes shows a stale-data warning on every screen.</li>
+      <li>Navigation is advisory. The system does not control traffic signals and does not diagnose.</li>
+    </ul>
+
+    <h3>7. Lifecycles (state models)</h3>
+    <p class="small">Incident</p>
+    <div class="flow"><i>NEW</i><u>→</u><i>VERIFIED</i><u>→</u><i>ASSIGNED</i><u>→</u><i>EN_ROUTE</i><u>→</u><i>ON_SCENE</i><u>→</u><i>TRANSPORTING</i><u>→</u><i>HANDOVER</i><u>→</u><i>CLOSED</i></div>
+    <p class="small">Bed reservation</p>
+    <div class="flow"><i>REQUESTED</i><u>→</u><i>CONFIRMED</i><u>→</u><i>CONSUMED</i></div>
+    <p class="small">A reservation can also end as REJECTED, EXPIRED or CANCELLED. Beds themselves move between AVAILABLE, HELD, OCCUPIED and OUT_OF_SERVICE.</p>
+
+    <h3>8. Analysis and design models</h3>
+    <p>The specification includes a use-case diagram and catalogue (UC-01 to UC-09), a context diagram and level-1 data flow diagram, a swim-lane activity diagram, sequence diagrams for assigning an ambulance and reserving a bed, a class diagram of the core domain, incident, reservation and bed state machines, and an entity-relationship model. It follows the structure of ISO/IEC/IEEE 29148 with UML 2.5 models.</p>
+
+    <h3>9. Architecture and proposed technology</h3>
+    <div class="layers">
+      <div><b>Presentation</b>citizen app · dispatcher console · paramedic tablet app · hospital dashboard · admin and audit console</div>
+      <div><b>Access layer</b>API gateway · authentication and RBAC · rate limiting · TLS · WebSocket event hub</div>
+      <div><b>Application services</b>incident and dispatch · bed reservation · telemetry and handover · notification · audit and reporting</div>
+      <div><b>Data layer</b>PostgreSQL + PostGIS · Redis · time-series telemetry store · append-only hash-chained audit store</div>
+      <div><b>External systems</b>maps and routing · hospital capacity systems · medical device gateway · SMS and push</div>
+    </div>
+    <p class="tags2"><i>FastAPI or Spring Boot</i><i>PostgreSQL + PostGIS</i><i>Redis</i><i>WebSocket over TLS</i><i>React (TypeScript)</i><i>Progressive web app</i></p>
+    <p class="small">A modular monolith is recommended for the student prototype, which could later be split into separate services. The technology list is indicative, not mandatory.</p>
+
+    <h3>10. Quality targets</h3>
+    <ul class="clean">
+      <li><b>Performance:</b> 95% of SOS acknowledgements in under 2 seconds at the specified load.</li>
+      <li><b>Availability and recovery:</b> 99.95% monthly availability target, with a tested manual fallback, RPO of 5 minutes or less and RTO of 30 minutes or less.</li>
+      <li><b>Security:</b> TLS 1.3 where supported, encryption at rest, MFA for privileged roles and an OWASP ASVS-guided review before any pilot.</li>
+      <li><b>Scalability:</b> load-test 500 concurrent incident sessions and 10,000 simulated telemetry connections.</li>
+      <li><b>Offline support:</b> encrypted local queue for observations and ePCR, synced with original timestamps.</li>
+      <li><b>Accessibility and language:</b> WCAG 2.2 Level AA, English and Hindi interfaces, glove-friendly targets.</li>
+    </ul>
+
+    <h3>11. Safety, privacy and legal</h3>
+    <p>Because failures could affect patient care, the specification includes a hazard analysis with controls for eight principal hazards: false bed confirmation, wrong or stale location, stale telemetry read as live, inappropriate destination, unauthorised disclosure, alert fatigue, total outage and automation bias. Any live use would first need a legal review covering the Digital Personal Data Protection Act, 2023, healthcare confidentiality and record retention. Any future AI triage would have to remain advisory.</p>
+
+    <h3>12. Scope and delivery plan</h3>
+    <div class="grid2">
+      <div><b>Included in the proposed MVP</b><span>dispatcher console, paramedic tablet app, hospital capacity dashboard, citizen SOS interface, secure API, role-based access, incident and bed lifecycles, simulated vitals, audit logs, manual fallback</span></div>
+      <div><b>Excluded or deferred</b><span>traffic-signal control, air ambulances, insurance and billing, autonomous diagnosis, guaranteed hospital acceptance, citywide rollout</span></div>
+    </div>
+    <p class="small">Indicative 14-week plan: requirements and risk register (weeks 1–2), data model and incident capture (3–4), dispatch matching (5–6), bed reservation (7–8), telemetry and handover (9–10), integration, security and usability testing (11–12), pilot demonstration and documentation (13–14).</p>
+
+    <h3>13. Verification</h3>
+    <p>Each requirement is verified by at least one test, and a full traceability matrix links requirements to use cases, design elements and test cases (for example TC-BED-02 covers two simultaneous requests for the last bed). Verification stays "pending" until implementation evidence is attached.</p>
+
+    <h3>14. Limitations</h3>
+    <ul class="clean">
+      <li>Performance figures are design targets and have not been measured.</li>
+      <li>The prototype would use synthetic data and simulated interfaces, and no clinical validation has been done.</li>
+      <li>No interviews or field data are attached, so the requirements remain provisional until validated with stakeholders.</li>
+    </ul>
+
+    <div class="doc-foot">
+      <a class="btn primary" href="RescuNet-SRS.pdf" target="_blank" rel="noopener">Open the full SRS (PDF)</a>
+      <button class="btn" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
 <footer>© <span id="yr"></span> Prabhu Narayan Gupta</footer>
 <script>
 // Animated name letters
@@ -368,6 +526,14 @@ addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY},{passive:t
   });
   requestAnimationFrame(draw);
 })();
+
+// Documentation dialogs
+document.querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>{
+  const d=document.getElementById(b.dataset.doc);d.showModal();d.querySelector('.doc-body').scrollTop=0;
+}));
+document.querySelectorAll('dialog.doc').forEach(d=>{
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
+});
 
 </script>
 </body>
